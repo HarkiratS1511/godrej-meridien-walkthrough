@@ -23,7 +23,8 @@ To try it on a computer, run `python3 -m http.server` in this folder and open `h
 
 - **From the floor plan:** walls, doors, windows, balconies, ducts, counters and sanitary fittings, traced from the 4BHK + Utility plan. Expect the model to be within about 5% of the flat. Room labels show the plan's printed sizes. Measure on site before ordering anything.
 - **From the project's RERA filing:** marble in living and dining, laminated wood in bedrooms, anti-skid tiles in toilets and balconies, 7 ft toilet tiling, granite counters, tiling 2 ft above the kitchen counter, metal balcony railings, no wardrobes.
-- **Assumed:** 2.9 m ceilings, 2.1 m doors, 2.4 m toilet ceilings, colours and patterns, railing design, hob and chimney model, ceiling lights, and everything outside the flat.
+- **Estimated:** 2.85 m ceilings. The project's environmental clearance letter gives a maximum height of 107.35 m for ground + 34 floors, about 3.07 m per storey including slab and flooring. No published ceiling height was found.
+- **Assumed:** 2.1 m doors, 2.4 m toilet ceilings, colours and patterns, railing design, hob and chimney model, ceiling lights, and everything outside the flat. The view starts at the 6th floor.
 - **Sun direction** follows the plan's north arrow: the big balconies face north-east.
 
 ## Changing the model

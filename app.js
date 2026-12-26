@@ -124,7 +124,7 @@ const KIT={
   shower(){return[[box(-.09,1.0,0,.09,1.12,.04),C.steel],[cyl(.03,.03,0,1.06,.055,'z'),C.steel],[cyl(.009,1.0,0,1.6,.05),C.steel],[cyl(.009,.34,0,2.1,.22,'z'),C.steel],[cyl(.105,.012,0,2.07,.38,'y',28),C.steel],[cyl(.014,.08,-.14,.62,.04,'z'),C.steel]]},
   sink(){return[[box(-.27,0,-.2,.27,.006,.2),C.steel],[box(-.24,.001,-.17,.1,.008,.17),[.2,.2,.205]],...[0,1,2,3,4].map(i=>[box(.13,.006,-.15+i*.07,.25,.011,-.135+i*.07),C.steel]),[cyl(.014,.24,-.07,.12,-.225),C.steel],[box(-.08,.235,-.23,-.06,.255,-.05),C.steel]]},
   hob(){const p=[[box(-.36,0,-.24,.36,.01,.24),C.black]];for(const x of[-.19,.19])for(const z of[-.1,.12]){p.push([cyl(.055,.014,x,.017,z),[.12,.12,.12]],[box(-.1+x,.028,z-.006,.1+x,.038,z+.006),[.05,.05,.05]],[box(x-.006,.028,z-.1,x+.006,.038,z+.1),[.05,.05,.05]])}return p},
-  chimney(){return[[box(-.38,.0,-.24,.38,.07,.2),C.steel],[box(-.14,.07,-.24,.14,1.38,-.0),C.steel]]},
+  chimney(){return[[box(-.38,.0,-.24,.38,.07,.2),C.steel],[box(-.14,.07,-.24,.14,F.H-1.52,-.0),C.steel]]},
   glass(){return[[box(-.45,1.98,-.012,.45,2.0,.012),C.steel],[box(-.45,0,-.012,.45,.015,.012),C.steel]]}};
 for(const f of F.fittings){const g=new T.Group();g.position.set(f.x,f.y,f.z);g.rotation.y=f.r*Math.PI/180;g.add(new T.Mesh(merge(KIT[f.k]()),pm(f.p,{gloss:f.k=='glass'?.5:.75,double:true})));
   if(f.k=='glass'){pane(-.45,.015,-.004,.45,1.98,.004,g);colliders.push([f.x-.45,f.z-.02,f.x+.45,f.z+.02])}world.add(g)}
@@ -158,10 +158,10 @@ const cityMat=k=>mat(cityV,cityF,{uKind:{value:k}});
 // ---------- moods ----------
 const MOODS={
  morning:{name:'Morning',sky:[1,.99,.98],sun:[6.6,6.0,5.2],lamp:[.42,.385,.34],top:[.22,.44,.86],hor:[.98,.93,.84],glow:[1.0,.62,.3],sunC:[1.5,1.2,.85],ex:1,night:0},
- afternoon:{name:'Afternoon',sky:[1.6,1.55,1.48],sun:[0,0,0],lamp:[.46,.425,.38],top:[.20,.44,.92],hor:[.86,.95,1.04],glow:[.05,.05,.05],sunC:[.75,.72,.66],ex:1,night:0},
+ afternoon:{name:'Afternoon',sky:[1.6,1.55,1.48],sun:[0,0,0],lamp:[.46,.425,.38],top:[.20,.44,.92],hor:[.86,.95,1.04],glow:[0,0,0],sunC:[.75,.72,.66],ex:1,night:0},
  evening:{name:'Evening',sky:[.030,.036,.062],sun:[0,0,0],lamp:[2.0,1.74,1.40],top:[.025,.045,.12],hor:[.20,.15,.19],glow:[0,0,0],sunC:[0,0,0],ex:1.15,night:1}};
 let lights=store.get('lights',true);const target=m=>({...MOODS[m],lamp:lights?MOODS[m].lamp:[0,0,0]});
-let mood=null,mix={},level=store.get('level',14);
+let mood=null,mix={},level=store.get('floor',6);
 {const az=(78-45)*Math.PI/180,al=22*Math.PI/180;U.uSunDir.value.set(Math.sin(az)*Math.cos(al),Math.sin(al),-Math.cos(az)*Math.cos(al))}
 const keys=['sky','sun','lamp','top','hor','glow','sunC'];
 function applyMix(){const s=F.scale;U.uSky.value.set(...mix.sky).multiplyScalar(s[0]);U.uSun.value.set(...mix.sun).multiplyScalar(s[1]);U.uLamp.value.set(...mix.lamp).multiplyScalar(s[2]);
@@ -172,7 +172,7 @@ function setMood(m,now){mood=m;store.set('mood',m);const t=target(m);if(now||!mi
 function tickMood(dt){if(fadeT>=1)return;fadeT=Math.min(1,fadeT+dt/1.1);const t=target(mood),e=ease(fadeT);for(const k of keys)mix[k]=mix[k].map((_,i)=>lerp(fadeFrom[k][i],t[k][i],e));mix.night=lerp(fadeFrom.night,t.night,e);mix.ex=lerp(fadeFrom.ex,t.ex,e);applyMix()}
 const lum=v=>v[0]*.2126+v[1]*.7152+v[2]*.0722;
 function roomExp(i){const a=R[i].avg,l=a[0]*lum(mix.sky)+a[1]*lum(mix.sun)+a[2]*(i==RI.lobby?1.9:lum(mix.lamp));return clamp((1-.2*mix.night)*Math.pow(Math.max(l,.003),-.74),.55,34)}
-function setLevel(n){level=n;store.set('level',n);U.uGY.value=outside.position.y=-(n*3.1+1)}
+function setLevel(n){level=n;store.set('floor',n);U.uGY.value=outside.position.y=-(n*3.07+1)}
 
 // ---------- paint ----------
 const PAINTS=[['Soft white','#efeeea'],['Ivory','#f0e8d6'],['Greige','#cfc6b8'],['Clay','#c9a08a'],['Blush','#e3c8bf'],['Mustard','#d3a950'],['Sage','#a9b59a'],['Powder blue','#a9c0cc'],['Deep teal','#2f5f66'],['Charcoal','#4a4d50']];

@@ -1,7 +1,7 @@
 """Flat geometry, traced from the 4BHK + Utility floor plan.
 Plan units: 1/4 pixel of the plan image; S converts them to metres."""
 S=0.0089; CX,CY=1190,790
-H=2.90            # finished ceiling height (assumed)
+H=2.85            # finished ceiling height: estimate from 107.35 m over 35 storeys (3.07 m each, less slab and flooring)
 FC=2.40           # toilet false ceiling
 DH=2.10           # door head
 SH=2.30           # sliding door head
